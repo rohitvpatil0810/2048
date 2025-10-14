@@ -8,6 +8,7 @@ import {
   moveLeft,
   moveRight,
   moveUp,
+  won,
 } from "./logic/gameLogic";
 import { GameBoard } from "./components/GameBoard";
 import { Controls } from "./components/Controls";
@@ -18,6 +19,7 @@ function App() {
   const [score, setScore] = useState(0);
   const [size, setSize] = useState(4);
   const [gameOver, setGameOver] = useState(false);
+  const [winState, setWinState] = useState(false);
 
   const handleMove = (direction: "up" | "down" | "left" | "right") => {
     if (gameOver) return;
@@ -46,6 +48,10 @@ function App() {
 
     if (!canMove(newBoard)) {
       setGameOver(true);
+    }
+
+    if (won(newBoard)) {
+      setWinState(true);
     }
   };
 
@@ -110,6 +116,12 @@ function App() {
       {gameOver && (
         <div className="mt-4 text-red-600 font-bold text-xl">
           Game Over! Try Again.
+        </div>
+      )}
+
+      {winState && (
+        <div className="mt-4 text-green-600 font-bold text-xl">
+          You Won! Congratulations!
         </div>
       )}
     </div>

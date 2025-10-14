@@ -48,7 +48,6 @@ const compress = (board: Board): Board => {
 // merge function to merge adjacent cells of the same value and return score
 const merge = (board: Board): [Board, number] => {
   let score = 0;
-
   const newBoard = board.map((row) => {
     const newRow = [...row];
 
@@ -101,6 +100,17 @@ export const canMove = (board: Board): boolean => {
         return true;
       }
       if (row < size - 1 && board[row][col] === board[row + 1][col]) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
+export const won = (board: Board): boolean => {
+  for (let i = 0; i < board.length; i++) {
+    for (let j = 0; j < board[i].length; j++) {
+      if (board[i][j] === 2048) {
         return true;
       }
     }
