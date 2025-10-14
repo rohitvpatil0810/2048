@@ -12,6 +12,7 @@ export const Controls = ({ onRestart, onSizeChange }: ControlProps) => {
     const updatedSize = parseInt(e.target.value);
     setSize(updatedSize);
     onSizeChange(updatedSize);
+    e.target.blur();
   };
 
   return (

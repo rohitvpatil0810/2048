@@ -58,6 +58,7 @@ function App() {
   const restartGame = () => {
     setBoard(initializeBoard(size));
     setScore(0);
+    setWinState(false);
     setGameOver(false);
   };
 
@@ -91,6 +92,7 @@ function App() {
     setSize(newSize);
     setBoard(initializeBoard(newSize));
     setScore(0);
+    setWinState(false);
     setGameOver(false);
   };
 
