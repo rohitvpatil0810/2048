@@ -8,7 +8,7 @@ interface GameBoardProps {
 export const GameBoard = ({ board }: GameBoardProps) => {
   return (
     <div
-      className="grid gap-3 bg-gray-500 p-4 rounded-2xl"
+      className="grid gap-3 bg-slate-600 p-4 rounded-2xl"
       style={{
         gridTemplateColumns: `repeat(${board.length}, minmax(0, 1fr))`,
       }}

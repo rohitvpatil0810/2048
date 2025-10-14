@@ -24,7 +24,11 @@ export const Tile = ({ value }: TileProps) => {
     <div
       className={cn(
         colors[value],
-        "w-20 h-20 flex justify-center items-center rounded-xl font-bold text-2xl"
+        "w-20 h-20 flex justify-center items-center rounded-xl font-bold text-2xl ",
+        {
+          "inset-shadow-sm inset-shadow-slate-500": value === 0,
+          "drop-shadow-black": value !== 0,
+        }
       )}
     >
       {value != 0 ? value : ""}
