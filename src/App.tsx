@@ -12,6 +12,7 @@ import {
 import { GameBoard } from "./components/GameBoard";
 import { Controls } from "./components/Controls";
 import { isEqual } from "lodash";
+import { useSwipeable } from "react-swipeable";
 function App() {
   const [board, setBoard] = useState<Board>(initializeBoard());
   const [score, setScore] = useState(0);
@@ -87,8 +88,20 @@ function App() {
     setGameOver(false);
   };
 
+  const handlers = useSwipeable({
+    onSwipedUp: () => handleMove("up"),
+    onSwipedDown: () => handleMove("down"),
+    onSwipedLeft: () => handleMove("left"),
+    onSwipedRight: () => handleMove("right"),
+    preventScrollOnSwipe: true,
+    trackMouse: true, // allows dragging with mouse too (for testing)
+  });
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
+    <div
+      {...handlers}
+      className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6"
+    >
       <h1 className="text-4xl font-bold mb-4">2048</h1>
       <div className="text-lg mb-2 font-semibold">Score: {score}</div>
       <GameBoard board={board} />
