@@ -108,7 +108,7 @@ function App() {
   return (
     <div
       {...handlers}
-      className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6"
+      className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4 sm:p-6"
     >
       <h1 className="text-4xl font-bold mb-4">2048</h1>
       <div className="text-lg mb-2 font-semibold">Score: {score}</div>
